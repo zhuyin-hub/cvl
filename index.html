@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>孟竹愔 · 创意产业硕士 | 作品集与简历</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f7fc;
+            font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            color: #1e2a3e;
+            line-height: 1.45;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 3rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.02);
+            overflow: hidden;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            padding: 2rem 2rem 1.8rem;
+            border-bottom: 1px solid #eef2f5;
+        }
+
+        .avatar-wrapper {
+            flex-shrink: 0;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #e9edf2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease;
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .avatar-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #cbdbe6, #b0c4de);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            font-weight: 400;
+            color: #2c4b6e;
+            font-family: monospace;
+        }
+
+        .hero-info {
+            flex: 1;
+        }
+
+        .hero-info h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: #0a2b3e;
+            margin-bottom: 0.4rem;
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: #2c6e9e;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+            border-left: 4px solid #4a9eff;
+            padding-left: 0.8rem;
+        }
+
+        .hero-contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            font-size: 0.85rem;
+            color: #4b5b6c;
+            margin: 0.8rem 0 0.5rem;
+        }
+
+        .hero-contact span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f0f4f9;
+            padding: 4px 12px;
+            border-radius: 40px;
+        }
+
+        .interest-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+        }
+
+        .interest-tag {
+            background: #eef3fc;
+            color: #1f6392;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.2rem;
+            padding: 0.8rem 2rem;
+            background: #ffffff;
+            border-bottom: 1px solid #eef2f5;
+        }
+
+        .nav-item {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #3e5a6b;
+            cursor: pointer;
+            border-radius: 40px;
+            transition: all 0.2s ease;
+            background: transparent;
+        }
+
+        .nav-item:hover {
+            background: #eef2fa;
+            color: #1a6fb0;
+        }
+
+        .nav-item.active {
+            background: #1a6fb0;
+            color: white;
+            box-shadow: 0 4px 8px rgba(26,111,176,0.2);
+        }
+
+        .content-pane {
+            padding: 2rem 2rem 2.2rem;
+            animation: fadeSlideUp 0.25s ease-out;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.2px;
+            color: #0a2b3e;
+            border-left: 5px solid #4a9eff;
+            padding-left: 1rem;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 1rem 0 0.3rem;
+            color: #1f4e6e;
+        }
+
+        .timeline-item {
+            margin-bottom: 1.8rem;
+        }
+
+        .item-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.3rem;
+        }
+
+        .item-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0c4e6e;
+        }
+
+        .item-date {
+            font-size: 0.8rem;
+            color: #7a8e9e;
+            background: #f0f4f9;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+
+        .desc-list {
+            padding-left: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .desc-list li {
+            margin-bottom: 0.45rem;
+            line-height: 1.45;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .skill-cat {
+            background: #f8fafd;
+            border-radius: 20px;
+            padding: 1rem 1.2rem;
+        }
+
+        .skill-cat h4 {
+            font-weight: 700;
+            margin-bottom: 0.7rem;
+            font-size: 1rem;
+            color: #1f6392;
+            border-left: 3px solid #4a9eff;
+            padding-left: 0.6rem;
+        }
+
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .badge {
+            background: white;
+            border-radius: 40px;
+            padding: 4px 14px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1f4e6e;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .honor-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-top: 0.5rem;
+        }
+
+        .honor-item {
+            background: #f0f6fe;
+            border-radius: 30px;
+            padding: 6px 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+
+        .portfolio-card {
+            background: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #eef2f8;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 28px rgba(0,0,0,0.08);
+        }
+
+        .video-embed {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .video-embed iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 180px;
+            background-color: #eef2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .portfolio-info {
+            padding: 1.2rem 1.2rem 1.4rem;
+        }
+
+        .portfolio-info h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #0a2b3e;
+        }
+
+        .portfolio-info p {
+            font-size: 0.85rem;
+            color: #4c6a7f;
+            margin-bottom: 0.6rem;
+            line-height: 1.4;
+        }
+
+        .portfolio-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.6rem;
+        }
+
+        .portfolio-tag {
+            background: #eef3fc;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #1a6fb0;
+        }
+
+        .btn-link {
+            display: inline-block;
+            margin-top: 0.6rem;
+            background: #1a6fb0;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .btn-link:hover {
+            background: #0e4e7c;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, #e2e8f0, transparent);
+        }
+
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #8ea0ae;
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 1rem 0;
+            border-top: 1px solid #eef2f5;
+        }
+
+        .add-guide {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 0.8rem 1.2rem;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            border-left: 3px solid #4a9eff;
+            color: #2c5a7a;
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 1rem;
+            }
+            .hero {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 1.5rem;
+            }
+            .hero-tagline {
+                border-left: none;
+                text-align: center;
+            }
+            .nav-bar {
+                justify-content: center;
+                padding: 0.6rem 1rem;
+            }
+            .nav-item {
+                padding: 0.4rem 0.9rem;
+                font-size: 0.85rem;
+            }
+            .content-pane {
+                padding: 1.5rem;
+            }
+            .portfolio-grid {
+                gap: 1.2rem;
+            }
+            footer {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <div class="hero">
+            <div class="avatar-wrapper" id="avatarContainer">
+                <img id="avatarImg" class="avatar-img" alt="证件照.jpg" style="display: none;">
+                <div id="avatarFallback" class="avatar-placeholder">📷 </div>
+            </div>
+            <div class="hero-info">
+                <h1>孟竹愔</h1>
+                <div class="hero-tagline">创意产业与文化政策硕士 | 品牌运营 · 内容策划 · 跨领域项目实践</div>
+                <div class="hero-contact">
+                    <span>📞 19157700083</span>
+                    <span>✉️ 19157700083@163.com</span>
+                    <span>🎂 2002.04 · 24岁</span>
+                    <span>📍 河北 · 共青团员</span>
+                </div>
+                <div class="interest-tags">
+                    <span class="interest-tag">🏀 篮球/国家三级裁判</span>
+                    <span class="interest-tag">🎹 钢琴八级</span>
+                    <span class="interest-tag">💃 舞蹈省一等奖</span>
+                    <span class="interest-tag">🎧 影音/户外/健身</span>
+                    <span class="interest-tag">📖 阅读/音乐</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-bar">
+            <div class="nav-item" data-page="home">🏠 个人简介</div>
+            <div class="nav-item" data-page="experience">💼 工作/项目经历</div>
+            <div class="nav-item" data-page="education">🎓 教育背景</div>
+            <div class="nav-item" data-page="skills">⚙️ 技能特长</div>
+            <div class="nav-item" data-page="honors">🏆 证书/荣誉</div>
+            <div class="nav-item" data-page="portfolio">🎨 作品集</div>
+        </div>
+
+        <div class="content-pane">
+            <div id="home" class="page active-page">
+                <h2>关于我</h2>
+                <p style="margin-bottom: 1rem; font-size: 1rem; line-height: 1.5;">拥有传播学本科+创意产业硕士复合背景，具备品牌运营、用户增长、活动策划及内容制作等实战经验。擅长跨团队协作与资源整合，对市场营销前沿敏感，善于洞察用户需求，习惯以结果为导向推动项目落地。开朗负责，团队荣誉感强，持续保持对文化创意与数字内容的热情。</p>
+                <div style="background: #F0F7FF; border-radius: 24px; padding: 1rem 1.4rem; margin: 1rem 0;">
+                    <p style="font-weight: 500; margin-bottom: 0.5rem;">✨ 自我标签</p>
+                    <div class="badge-list">
+                        <span class="badge">创意策略</span>
+                        <span class="badge">品牌运营</span>
+                        <span class="badge">社群转化</span>
+                        <span class="badge">内容制作(摄影/剪辑)</span>
+                        <span class="badge">项目管理</span>
+                        <span class="badge">跨文化沟通</span>
+                    </div>
+                </div>
+                <p><strong>📌 一句话亮点：</strong> 从传播学到创意产业，从社群运营到时装周实战，用内容与策略链接文化与商业。</p>
+            </div>
+
+            <div id="experience" class="page">
+                <h2>工作 & 项目实践</h2>
+                <div class="timeline-item">
+                    <div class="item-header"><span class="item-title">新东方留学 · 用户运营</span><span class="item-date">2021.12 - 2023.06</span></div>
+                    <ul class="desc-list"><li>搭建用户分层体系，运营3个百人留学社群，定期推送干货/试听课，保持高互动率，推动4名用户完成付费转化。</li><li>独立策划4场线下留学讲座，累计吸引180+学生到场。</li></ul>
+                </div>
+                <div class="timeline-item">
+                    <div class="item-header"><span class="item-title">非洲企业家协会(AAE) · 公众意识实习生</span><span class="item-date">2022.11 - 2023.01</span></div>
+                    <ul class="desc-list"><li>邮件触达19名志愿者，筹得1670美元；参与内容写作指南更新，优化传播标准。</li></ul>
+                </div>
+                <div class="timeline-item">
+                    <div class="item-header"><span class="item-title">上海时装周 · 入目showroom 品牌运营助理</span><span class="item-date">2023.03 - 2023.04</span></div>
+                    <ul class="desc-list"><li>对接百余位买手，提炼10+风格标签与3大核心需求；协助完成秀场花絮及50+素材整理。</li></ul>
+                </div>
+                <hr>
+                <h3>📌 项目与校园领导力实践</h3>
+                <div class="timeline-item">
+                    <div class="item-header"><span class="item-title">杭州电子科技大学 · 就创联合会 外联分管主席</span><span class="item-date">2020.10 - 2023.05</span></div>
+                    <ul class="desc-list"><li>对接30+企业招聘会；助力社团连续三年获“校五星级社团”；策划2次周年庆，动员220余人。</li></ul>
+                </div>
+                <div class="timeline-item">
+                    <div class="item-header"><span class="item-title">校女子篮球队 · 宣传部部长</span><span class="item-date">2020.10 - 2022.05</span></div>
+                    <ul class="desc-list"><li>统筹宣传工作，推文带动参赛人数提升20%；部门规模从5人扩至9人。</li></ul>
+                </div>
+                <div class="timeline-item">
+                    <div class="item-header"><span class="item-title">Brain&Co × 青励公益 · 24h微项目挑战赛</span><span class="item-date">2020.10</span></div>
+                    <ul class="desc-list"><li>采访8位用户、收集39份问卷，产出策划案获优胜奖。</li></ul>
+                </div>
+                <div class="timeline-item">
+                    <div class="item-header"><span class="item-title">浙里乡宿微电影大赛 · 项目负责人</span><span class="item-date">2021.09</span></div>
+                    <ul class="desc-list"><li>脚本撰写+无人机/相机拍摄剪辑，带领团队获校园一等奖。</li></ul>
+                </div>
+            </div>
+
+            <div id="education" class="page">
+                <h2>教育经历</h2>
+                <div class="timeline-item">
+                    <div class="item-header"><span class="item-title">格拉斯哥大学 · QS100</span><span class="item-date">2024.09 - 2025.10</span></div>
+                    <div class="item-sub">创意产业与文化政策 硕士</div>
+                    <ul class="desc-list"><li>主修：项目管理、创意生活、创意政策与城市。</li></ul>
+                </div>
+                <div class="timeline-item">
+                    <div class="item-header"><span class="item-title">杭州电子科技大学</span><span class="item-date">2020.09 - 2024.07</span></div>
+                    <div class="item-sub">传播学 本科 | 二等奖学金、三好学生等</div>
+                    <ul class="desc-list"><li>主修：传播学、广告学、摄影摄像、新闻采访与写作。</li></ul>
+                </div>
+            </div>
+
+            <div id="skills" class="page">
+                <h2>专业能力 & 特长</h2>
+                <div class="skill-grid">
+                    <div class="skill-cat"><h4>💻 软件工具</h4><div class="badge-list"><span class="badge">剪映专业版</span><span class="badge">达芬奇调色</span><span class="badge">秀米编辑器</span><span class="badge">Gantt Project</span><span class="badge">Office</span></div></div>
+                    <div class="skill-cat"><h4>🗣️ 语言能力</h4><div class="badge-list"><span class="badge">雅思6.5</span><span class="badge">普通话二甲</span></div></div>
+                    <div class="skill-cat"><h4>🎯 软实力</h4><div class="badge-list"><span class="badge">项目管理</span><span class="badge">社群运营</span><span class="badge">用户洞察</span><span class="badge">内容策划</span></div></div>
+                    <div class="skill-cat"><h4>🏅 特长爱好</h4><div class="badge-list"><span class="badge">篮球(国家三级裁判)</span><span class="badge">钢琴八级</span><span class="badge">舞蹈(省一等奖)</span></div></div>
+                </div>
+            </div>
+
+            <div id="honors" class="page">
+                <h2>荣誉 & 证书</h2>
+                <div><h3>🏅 奖学金与综合荣誉</h3><div class="honor-grid"><span class="honor-item">校级二等奖学金</span><span class="honor-item">校级三好学生</span><span class="honor-item">校级优秀学生干部</span><span class="honor-item">院级公益之星</span></div></div>
+                <div><h3>📜 专业资格证书</h3><div class="honor-grid"><span class="honor-item">国家三级篮球裁判</span><span class="honor-item">钢琴八级证书</span><span class="honor-item">普通话二甲</span><span class="honor-item">雅思6.5</span></div></div>
+                <div><h3>🎬 竞赛/艺术荣誉</h3><div class="honor-grid"><span class="honor-item">大学生艺术节舞蹈浙江省一等奖</span><span class="honor-item">浙里乡宿微电影大赛一等奖</span><span class="honor-item">24h挑战赛优胜奖</span></div></div>
+            </div>
+
+            <!-- 作品集栏目：包含三个视频卡片 + 一个专栏链接卡片 -->
+            <div id="portfolio" class="page">
+                <h2>📸 创意作品集</h2>
+                <p style="margin-bottom: 1rem; color: #3a6b8f;">个人创作、项目案例及实践记录。</p>
+                <div class="portfolio-grid">
+                    <!-- 卡片1：创意短片（B站视频） -->
+                    <div class="portfolio-card">
+                        <div class="video-embed">
+                            <iframe src="https://player.bilibili.com/player.html?bvid=BV1uR9nByEdg&page=1&high_quality=1&autoplay=0" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                        <div class="portfolio-info">
+                            <h4>🎬 青年文化洞察 · 创意短片</h4>
+                            <p>导演/剪辑/摄影：通过镜头语言表达对创意产业的独特视角。</p>
+                            <div class="portfolio-tags"><span class="portfolio-tag">#视频创作</span><span class="portfolio-tag">#B站</span></div>
+                        </div>
+                    </div>
+                    <!-- 卡片2：大广赛获奖视频 -->
+                    <div class="portfolio-card">
+                        <div class="video-embed">
+                            <iframe src="https://player.bilibili.com/player.html?bvid=BV1BKoeBiEo5&page=1&high_quality=1&autoplay=0" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                        <div class="portfolio-info">
+                            <h4>🏆 2022大广赛参赛视频 · 校园一等奖</h4>
+                            <p>融合创意与品牌洞察，获校园一等奖。</p>
+                            <div class="portfolio-tags"><span class="portfolio-tag">#大广赛</span><span class="portfolio-tag">#广告创意</span></div>
+                        </div>
+                    </div>
+                    <!-- 卡片4：B站专栏 - 气候变化大会Gantt项目管理图（链接卡片） -->
+                    <div class="portfolio-card">
+                        <a href="https://www.bilibili.com/opus/1194417769287778372" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block;">
+                            <div class="portfolio-img" style="background-image: url('https://img.icons8.com/ios/452/gantt-chart.png'); background-size: 60px; background-color: #eef2f5; background-repeat: no-repeat; background-position: center;"></div>
+                            <div class="portfolio-info">
+                                <h4>📊 project management课程气候变化大会 · 会议进程管理图</h4>
+                                <p>项目管理课程作业：使用Gantt Project为模拟气候变化大会制定全流程会议进程管理图，涵盖会前准备、议题推进、多边谈判及会后复盘。</p>
+                                <div class="portfolio-tags">
+                                    <span class="portfolio-tag">#Gantt Project</span>
+                                    <span class="portfolio-tag">#项目管理</span>
+                                    <span class="portfolio-tag">#B站专栏</span>
+                                </div>
+                                <span class="btn-link">🔗 查看专栏详情</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="add-guide">
+                     
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <span></span>
+            <span></span>
+        </footer>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const avatarImg = document.getElementById('avatarImg');
+        const fallbackDiv = document.getElementById('avatarFallback');
+        const candidates = ['avatar.png', 'avatar.jpg', 'avatar.jpeg'];
+        let idx = 0;
+        function tryLoad() {
+            if (idx >= candidates.length) {
+                avatarImg.style.display = 'none';
+                if (fallbackDiv) fallbackDiv.style.display = 'flex';
+                return;
+            }
+            const url = candidates[idx];
+            const test = new Image();
+            test.onload = () => {
+                avatarImg.src = url;
+                avatarImg.style.display = 'block';
+                if (fallbackDiv) fallbackDiv.style.display = 'none';
+            };
+            test.onerror = () => { idx++; tryLoad(); };
+            test.src = url;
+        }
+        avatarImg.style.display = 'none';
+        fallbackDiv.style.display = 'flex';
+        tryLoad();
+
+        const pages = {
+            home: document.getElementById('home'),
+            experience: document.getElementById('experience'),
+            education: document.getElementById('education'),
+            skills: document.getElementById('skills'),
+            honors: document.getElementById('honors'),
+            portfolio: document.getElementById('portfolio')
+        };
+        const navs = document.querySelectorAll('.nav-item');
+        function switchPage(id) {
+            Object.values(pages).forEach(p => p && p.classList.remove('active-page'));
+            if (pages[id]) pages[id].classList.add('active-page');
+            navs.forEach(nav => {
+                const page = nav.getAttribute('data-page');
+                if (page === id) nav.classList.add('active');
+                else nav.classList.remove('active');
+            });
+        }
+        navs.forEach(nav => {
+            nav.addEventListener('click', () => {
+                const pageId = nav.getAttribute('data-page');
+                if (pages[pageId]) switchPage(pageId);
+            });
+        });
+        switchPage('home');
+    })();
+</script>
+</body>
+</html>
